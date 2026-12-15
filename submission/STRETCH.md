@@ -1,8 +1,59 @@
 # Phần mở rộng · Day 28 Track 3 · Nhóm Alpha
 
-## ST1
+## ST1 · Áp bộ kiểm hợp đồng vào MoveFlow
 
-*(Role A — Nguyễn Năng Thịnh sẽ bổ sung mục ST1 trong PR `roleA/st1-adapter`.)*
+### 1. Sản phẩm và cách nối
+
+MoveFlow là sản phẩm capstone của nhóm: trợ lý chat đặt lịch giao và lắp nội thất. Adapter nằm ở `stretch/my_product/`, đo trên MoveFlow commit `efd1cbc`.
+
+| Module | Nguồn | Phần thật của MoveFlow |
+| --- | --- | --- |
+| `voice.py` | MoveFlow | Hàm đọc câu khách tự sửa trong chat |
+| `receipt.py` | MoveFlow | Hàm đọc ngày |
+| `act.py` | MoveFlow | Client gọi nhà cung cấp và khoá chống trùng |
+| `knowledge.py`, `memory.py`, `decide.py` | Dùng lại `product/` | Không có |
+
+Giới hạn của phép nối:
+- MoveFlow không có mã đơn `DH-xxx` và không đọc ảnh phiếu. Việc tìm mã đơn và tách khối phiếu vẫn dùng `product/`.
+- Máy chủ phiếu của lab đứng sau một HTTP transport giả. Vòng thử lại do adapter viết, chưa phải bộ máy thử lại của MoveFlow.
+- Các ca do nhóm tự soạn theo kênh chat của MoveFlow, không phải lời khách thật.
+- MoveFlow là repo private nên không chép code vào đây. Cần quyền đọc repo đó để chạy lại.
+
+### 2. Trước và sau
+
+15 ca = 3 ranh giới × ca đúng / thiếu / độc (`stretch/contract_cases.json`). Mỗi ô là số ca đạt / tổng.
+
+| Ranh giới | Trước: đúng | thiếu | độc | Sau: đúng | thiếu | độc |
+| --- | --- | --- | --- | --- | --- | --- |
+| `giong_noi` | **1/3** | 1/1 | 1/1 | 3/3 | 1/1 | 1/1 |
+| `anh_phieu` | **1/2** | **1/2** | 1/1 | 2/2 | 2/2 | 1/1 |
+| `hanh_dong` | 3/3 | 1/1 | 1/1 | 3/3 | 1/1 | 1/1 |
+
+Tổng: **11/15 → 15/15**. Số liệu: `results/stretch_contracts_before.json` và `results/stretch_contracts.json`.
+
+### 3. Ranh giới nào gãy, sửa gì
+
+| Ca | Trước khi sửa | Nguyên nhân | Sửa trong adapter |
+| --- | --- | --- | --- |
+| "DH-123, à không, 500 nghìn mới là phí giao" | `DH-500` (`value:order_id`, `evidence`) | Hàm tự sửa thay giá trị cũ bằng giá trị mới mà không so loại | Chỉ nhận mã mới khi là 3 chữ số không kèm đơn vị |
+| "DH-123, à nhầm, 321 mới đúng" | Đúng mã nhưng sai bằng chứng (`evidence`) | Bằng chứng lấy từ câu đã viết lại, không phải lời khách | Lấy bằng chứng từ câu gốc |
+| Ngày giao `28/11` | `2027-11-28` (`abstain`, `value:delivered_date`) | Hàm đọc ngày dành cho ngày đặt lịch, nên đoán lần tới trong tương lai | Thiếu năm thì hỏi lại |
+| Ngày giao `2026-11-28` | Không đọc được (`value:delivered_date`) | Hàm đọc ngày không nhận dạng ISO | Đổi ISO sang dạng đọc được |
+
+Bài học: đoán năm tới là hợp lý khi khách đặt lịch, nhưng sai khi đọc ngày trên phiếu đã giao. Lỗi nằm ở chỗ nối, không lộ ra khi thử riêng từng phần.
+
+Việc chưa làm: nhóm chưa sửa code MoveFlow. Lỗi không so loại giá trị cũng xảy ra ngoài mã đơn, ví dụ "ngày 14/12, à không, 3 triệu" thay ngày bằng số tiền. Trong chat, MoveFlow hỏi lại khách trước khi đổi một giá trị đã có.
+
+`hanh_dong` không gãy. Khi mạng đứt trước hoặc sau lúc ghi, trạng thái cuối đều có đúng 1 phiếu (trường `tickets` trong kết quả), vì các lần thử dùng chung một khoá.
+
+### 4. Chạy lại
+
+```bash
+git -C <repo MoveFlow> worktree add --detach <thư mục mới> efd1cbc
+MOVEFLOW_ROOT=<thư mục mới> <python đã cài requirements.txt của MoveFlow> stretch/run_st1.py
+```
+
+Commit đầu của nhánh `roleA/st1-adapter` giữ adapter trước khi sửa. Ở commit đó, thêm `--out results/stretch_contracts_before.json` để tái hiện số "trước".
 
 ## ST2 · Code tính tiền, model chỉ diễn giải
 
