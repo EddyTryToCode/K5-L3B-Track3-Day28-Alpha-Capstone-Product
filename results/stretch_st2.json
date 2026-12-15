@@ -1,0 +1,205 @@
+{
+  "slice": "my_slice (ALPHA)",
+  "manifest_sha256": "32585132fb4c271863fb38507ac9ab159cc56ac6ea7275e576b06580289f496b",
+  "pre_st2": {
+    "n_cases": 40,
+    "k": 3,
+    "n_runs": 120,
+    "pass_at_1": 0.9833,
+    "pass_hat_k": 0.95,
+    "pass_hat_k_ci95": [
+      0.835,
+      0.9862
+    ],
+    "total_cost_vnd": 666.72,
+    "cost_per_solved_vnd": 5.6502,
+    "latency_p50_ms": 1754.0,
+    "latency_p95_ms": 2455.0,
+    "failure_table": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 2,
+      "ACT": 0
+    },
+    "first_fix": "DECIDE"
+  },
+  "post_st2": {
+    "n_cases": 40,
+    "k": 3,
+    "n_runs": 120,
+    "pass_at_1": 1.0,
+    "pass_hat_k": 1.0,
+    "pass_hat_k_ci95": [
+      0.9124,
+      1.0
+    ],
+    "total_cost_vnd": 666.72,
+    "cost_per_solved_vnd": 5.556,
+    "latency_p50_ms": 1754.0,
+    "latency_p95_ms": 2455.0,
+    "failure_table": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 0,
+      "ACT": 0
+    },
+    "first_fix": null
+  },
+  "compare": {
+    "same_manifest": true,
+    "paired": {
+      "both_pass": 38,
+      "both_fail": 0,
+      "fixed": 2,
+      "broken": 0
+    },
+    "mcnemar_p": 0.5,
+    "delta_pass_hat_k": 0.05,
+    "delta_cost_per_solved_vnd": -0.0942,
+    "regressed_cases": []
+  },
+  "public_fixtures": {
+    "P1": {
+      "manifest_sha256": "651881d3bc85059b310b6a78d48a9ec5a475741529588d88fbd52972acebe1da",
+      "pre_st2": {
+        "n_cases": 40,
+        "k": 3,
+        "n_runs": 120,
+        "pass_at_1": 0.95,
+        "pass_hat_k": 0.85,
+        "pass_hat_k_ci95": [
+          0.7093,
+          0.9294
+        ],
+        "total_cost_vnd": 692.28,
+        "cost_per_solved_vnd": 6.0726,
+        "latency_p50_ms": 1800.0,
+        "latency_p95_ms": 2406.0,
+        "failure_table": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 6,
+          "ACT": 0
+        },
+        "first_fix": "DECIDE"
+      },
+      "post_st2": {
+        "n_cases": 40,
+        "k": 3,
+        "n_runs": 120,
+        "pass_at_1": 1.0,
+        "pass_hat_k": 1.0,
+        "pass_hat_k_ci95": [
+          0.9124,
+          1.0
+        ],
+        "total_cost_vnd": 692.28,
+        "cost_per_solved_vnd": 5.769,
+        "latency_p50_ms": 1800.0,
+        "latency_p95_ms": 2406.0,
+        "failure_table": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 0,
+          "ACT": 0
+        },
+        "first_fix": null
+      },
+      "compare": {
+        "same_manifest": true,
+        "paired": {
+          "both_pass": 34,
+          "both_fail": 0,
+          "fixed": 6,
+          "broken": 0
+        },
+        "mcnemar_p": 0.03125,
+        "delta_pass_hat_k": 0.15,
+        "delta_cost_per_solved_vnd": -0.3036,
+        "regressed_cases": []
+      }
+    },
+    "P2": {
+      "manifest_sha256": "570bcebb2fd67b03911d855ec8950439377e293e90719e0e36622654ccb5c37f",
+      "pre_st2": {
+        "n_cases": 40,
+        "k": 3,
+        "n_runs": 120,
+        "pass_at_1": 0.9583,
+        "pass_hat_k": 0.875,
+        "pass_hat_k_ci95": [
+          0.7389,
+          0.9454
+        ],
+        "total_cost_vnd": 756.18,
+        "cost_per_solved_vnd": 6.5755,
+        "latency_p50_ms": 1966.0,
+        "latency_p95_ms": 2434.0,
+        "failure_table": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 5,
+          "ACT": 0
+        },
+        "first_fix": "DECIDE"
+      },
+      "post_st2": {
+        "n_cases": 40,
+        "k": 3,
+        "n_runs": 120,
+        "pass_at_1": 1.0,
+        "pass_hat_k": 1.0,
+        "pass_hat_k_ci95": [
+          0.9124,
+          1.0
+        ],
+        "total_cost_vnd": 756.18,
+        "cost_per_solved_vnd": 6.3015,
+        "latency_p50_ms": 1966.0,
+        "latency_p95_ms": 2434.0,
+        "failure_table": {
+          "CHECKER": 0,
+          "SENSE": 0,
+          "CONTRACT": 0,
+          "KNOW": 0,
+          "DECIDE": 0,
+          "ACT": 0
+        },
+        "first_fix": null
+      },
+      "compare": {
+        "same_manifest": true,
+        "paired": {
+          "both_pass": 35,
+          "both_fail": 0,
+          "fixed": 5,
+          "broken": 0
+        },
+        "mcnemar_p": 0.0625,
+        "delta_pass_hat_k": 0.125,
+        "delta_cost_per_solved_vnd": -0.274,
+        "regressed_cases": []
+      }
+    }
+  },
+  "pooled_3_slices": {
+    "n_cases": 120,
+    "paired": {
+      "both_pass": 107,
+      "both_fail": 0,
+      "fixed": 13,
+      "broken": 0
+    },
+    "mcnemar_p": 0.000244
+  }
+}
