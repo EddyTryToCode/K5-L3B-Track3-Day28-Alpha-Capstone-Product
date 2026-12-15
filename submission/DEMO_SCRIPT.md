@@ -35,4 +35,4 @@ python3 -c "import json; tr=[json.loads(l) for l in open('results/traces_after.j
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/1v2vZrtEKIs9juOsuSjwsasBqqcUKxVw8/view?usp=sharing
