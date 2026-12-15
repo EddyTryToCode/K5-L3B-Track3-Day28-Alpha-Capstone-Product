@@ -5,7 +5,7 @@ import re
 
 WORD2DIGIT = {"không": "0", "linh": "0", "một": "1", "mốt": "1", "hai": "2", "ba": "3", "bốn": "4",
               "tư": "4", "năm": "5", "lăm": "5", "sáu": "6", "bảy": "7", "bẩy": "7", "tám": "8", "chín": "9"}
-FILLERS = {"à", "ừ", "ờ", "thì", "là", "số", "không"}   # từ đệm hay gặp: "à", "thì", "không"...
+FILLERS = {"à", "ừ", "ờ", "thì", "là", "số"}   # từ đệm hay gặp (không gồm "không" vì là số 0)
 _WRITTEN = re.compile(r"\b(dh)[\s\-]?(\d{3})\b", re.I)
 
 
@@ -19,21 +19,21 @@ def parse(transcript: str) -> dict:
     low = transcript.lower()
     pos = low.find("đê hát")
     if pos >= 0:
-        tokens = re.findall(r"[^\s,.!?]+", low[pos + len("đê hát"):])
+        start = pos + len("đê hát")
         digits: list[str] = []
-        used: list[str] = []
-        for tok in tokens:
-            if tok in FILLERS:                 # bỏ từ đệm
-                used.append(tok)
-                continue
+        end_pos = start
+        for tm in re.finditer(r"[^\s,.!?]+", low[start:]):
+            tok = tm.group(0)
             if tok in WORD2DIGIT:
                 digits.append(WORD2DIGIT[tok])
-                used.append(tok)
+                end_pos = start + tm.end()
+            elif tok in FILLERS:
+                end_pos = start + tm.end()
             else:
                 break
             if len(digits) == 3:
                 break
-        if digits:
-            span = transcript[pos:pos + len("đê hát ") + len(" ".join(used))]
+        if len(digits) == 3:
+            span = transcript[pos:end_pos]
             out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=span, ask_back=False)
     return out
