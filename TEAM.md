@@ -1,11 +1,13 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Alpha
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): ALPHA
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Hoàng Minh Quyền | 202603961 | P2, P5 | `starter/full_chain.py`, `compare.py`, `readiness.py`, CP0, hồ sơ, demo, giữ tag |
+| Nguyễn Năng Thịnh | 202604028 | P1, P3 | `starter/contracts.py`, `attribution.py`, ST1 |
+| Cao Minh Quang | 202603906 | P4 | `product/*.py` (B1–B5, ca biên T1–T5), ST2 |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
