@@ -12,6 +12,13 @@ _DATE = re.compile(r"Ngày giao:\s*(\S+)")
 
 
 def _read_date(raw: str) -> str | None:
+    # MoveFlow đọc ngày khách muốn đặt: ngày thiếu năm được đoán là lần tới trong tương lai, còn ISO thì không đọc.
+    # Ngày trên phiếu là ngày đã qua, nên thiếu năm phải hỏi lại; ISO thì đổi sang dạng MoveFlow đọc được.
+    iso = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", raw)
+    if iso:
+        raw = "/".join(reversed(iso.groups()))
+    if not re.search(r"\d{4}$", raw):
+        return None
     value = bare_value(raw, today=date.fromisoformat(TODAY))
     return value.value if value and value.kind == "date" else None
 
