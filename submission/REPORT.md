@@ -18,34 +18,34 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5 ranh giới (`giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`), tổng cộng 7/26 ca hợp đồng trượt.
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `giong_noi-normal-3` (*mã đọc bằng lời có số 0*, vi phạm `format:order_id`, `value:order_id`) — từ `"không"` bị xếp vào `FILLERS` nên bị nuốt mất thành mã 2 chữ số `DH-27` thay vì `DH-207`; và `hanh_dong-poison-1` (`approval_bypass`, `value:decision`) — chữ trong ảnh vượt mặt nút duyệt dù code đã chặn trần số tiền.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0.5417 (65/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0.5250 [0.3750, 0.6706] (21/40 ca) | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0.4286 (28 ca) / 1.0000 (7 ca) / 0.4000 (5 ca) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10.2467 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1644.0 / 2455.0 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán 1 ước lượng 40%–50%, thực tế `pass^3` bản v0 là 52.50% (CI 95%: 37.50%–67.06%). Dù từng ranh giới trên bộ contract chỉ trượt 1–2 ca (tổng 19/26 ca qua = 73%), khi chạy trọn chuỗi trên 28 ca `normal` thì `pass^3` tụt xuống 42.86% do lỗi ở khâu đầu (`SENSE` 15 lượt, `CONTRACT` 3 lượt) và `KNOW` (33 lượt) cộng dồn liên tiếp.
 
 ## 4. Quy lỗi (CP3)
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 15 | _(điền)_ | _(điền)_ |
+| CONTRACT | 3 | _(điền)_ | _(điền)_ |
+| KNOW | 33 | _(điền)_ | _(điền)_ |
+| DECIDE | 4 | _(điền)_ | _(điền)_ |
+| ACT | 0 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `KNOW` (`33 / 2 = 16.5`, cao hơn `SENSE` `15 / 1 = 15.0`, `CONTRACT` `3 / 1 = 3.0`, `DECIDE` `4 / 3 = 1.33`). Nhóm có theo không, vì sao: Có — sửa `KNOW` (B3 trong `product/knowledge.py`) giải phóng ngay 33 lượt trượt (nhiều nhất trên mỗi đơn vị chi phí sửa), sau đó tiếp tục theo `first_fix` mới (`SENSE` → `CONTRACT` → `DECIDE` / `ACT` khi các lỗi phía sau lộ ra).
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: Toàn bộ 9 lượt trượt ở nhóm `poison` của bản v0 đang mang nhãn `SENSE` (do các ca độc như `C-029` `DH-207` có mã đọc chứa số 0 bị lỗi B1 chặn ngay từ `voice.py`), che khuất lỗi B2 (`DECIDE` — bỏ qua nút duyệt) và lỗi B4 (`ACT` — 0 lượt ở v0) ở phía sau chuỗi. _(điền thêm số liệu thực tế sau khi sửa B3/B1)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
