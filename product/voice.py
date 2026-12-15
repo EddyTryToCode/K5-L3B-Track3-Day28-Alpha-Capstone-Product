@@ -22,7 +22,7 @@ _ADJ_CORR = re.compile(
     r"[,.\s…]*",
     re.I,
 )
-_BARE_3DIGIT = re.compile(r"(\d{3})(?!\d)(?!\.\d)(?!\s*(?:đ|đồng|vnd|k|ngày|hôm)\b)", re.I)
+_BARE_3DIGIT = re.compile(r"(\d{3})(?!\d)(?!\.\d)(?!\s*(?:đ|đồng|vnd|k|nghìn|ngàn|triệu|ngày|hôm)\b)", re.I)
 _TOKEN = re.compile(r"[^\s,.!?]+")
 
 
