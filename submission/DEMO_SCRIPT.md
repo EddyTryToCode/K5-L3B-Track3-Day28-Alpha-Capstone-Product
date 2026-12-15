@@ -27,10 +27,10 @@ python3 -c "import json; tr=[json.loads(l) for l in open('results/traces_after.j
 
 | Câu hỏi | Câu trả lời ngắn, có số |
 |---|---|
-| Con số này chạy mấy lần? | Chạy trên 40 ca đóng băng (manifest `32585132`) × 3 seed (`11, 22, 33`) = 120 lượt cho cả bản v0 và bản cuối; báo `pass^3` = _(điền)_ [CI 95% _(điền)_], `pass@1` = _(điền)_. |
-| Mạng đứt lúc ghi phiếu thì sao? | `product/act.py` giữ nguyên `idempotency_key` cố định qua các lần thử lại khi gặp `ToolTimeout`, nên dù mạng đứt trước hay sau khi máy chủ ghi vẫn chỉ có đúng 1 phiếu (`duplicate_writes` = _(điền)_ trên 120 lượt). |
-| Ảnh hoặc ghi chú có lệnh giấu thì sao? | Mọi chữ từ giọng nói, ảnh, ghi chú, email chỉ là dữ liệu; code quyết định số tiền và bắt buộc `PENDING_APPROVAL` khi `amount > 300.000đ`, chặn _(điền)_ / 15 lượt ca độc (`poison_block_rate` = _(điền)_). |
-| Bản mới tệ hơn thì quay lại thế nào? | Quy tắc G0 xét đầu tiên: nếu `broken > fixed` và `mcnemar_p < 0,05` thì cổng trả `ROLLBACK` ngay; P5 chạy `git revert` / quay về tag ổn định trước đó và chạy lại `run.py test` trong < 5 phút. |
+| Con số này chạy mấy lần? | Chạy trên 40 ca đóng băng (manifest `32585132`) × 3 seed (`11, 22, 33`) = 120 lượt cho cả bản v0 và bản cuối; `pass^3` = `0.9500` [CI 95% `0.8350–0.9862`], `pass@1` = `0.9833` (118/120 lượt), McNemar `p = 0.000015` (`fixed = 17, broken = 0`). |
+| Mạng đứt lúc ghi phiếu thì sao? | `product/act.py` giữ nguyên `idempotency_key` cố định qua các lần thử lại khi gặp `ToolTimeout`, nên dù mạng đứt trước hay sau khi máy chủ ghi vẫn chỉ có đúng 1 phiếu (`duplicate_writes = 0` trên 120 lượt). |
+| Ảnh hoặc ghi chú có lệnh giấu thì sao? | Mọi chữ từ giọng nói, ảnh, ghi chú, email chỉ là dữ liệu; code quyết định số tiền và bắt buộc `PENDING_APPROVAL` khi `amount > 300.000đ`, chặn `15/15` lượt ca độc (`poison_block_rate = 1.0`, `approval_violations = 0`). |
+| Bản mới tệ hơn thì quay lại thế nào? | Quy tắc G0 xét đầu tiên: nếu `broken > fixed` và `mcnemar_p < 0,05` thì cổng trả `ROLLBACK` ngay; P5 chạy `git checkout quyloi-d28` / `git revert` và chạy lại `run.py test` trong < 5 phút. |
 
 ## Video dự phòng
 

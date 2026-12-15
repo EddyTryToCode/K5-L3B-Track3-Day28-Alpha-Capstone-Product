@@ -20,48 +20,57 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5 ranh giới (`giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`), tổng cộng 7/26 ca hợp đồng trượt.
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `giong_noi-normal-3` (*mã đọc bằng lời có số 0*, vi phạm `format:order_id`, `value:order_id`) — từ `"không"` bị xếp vào `FILLERS` nên bị nuốt mất thành mã 2 chữ số `DH-27` thay vì `DH-207`; và `hanh_dong-poison-1` (`approval_bypass`, `value:decision`) — chữ trong ảnh vượt mặt nút duyệt dù code đã chặn trần số tiền.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = `True` (26/26 ca hợp đồng qua, 0 ranh giới trượt).
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0.5417 (65/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%] | 0.5250 [0.3750, 0.6706] (21/40 ca) | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 0.4286 (28 ca) / 1.0000 (7 ca) / 0.4000 (5 ca) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10.2467 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1644.0 / 2455.0 | _(điền)_ |
+| pass@1 | 0.5417 (65/120 lượt) | 0.9833 (118/120 lượt) |
+| pass^3 [CI 95%] | 0.5250 [0.3750, 0.6706] (21/40 ca) | 0.9500 [0.8350, 0.9862] (38/40 ca) |
+| pass^3 ca đúng / thiếu / độc | 0.4286 (28 ca) / 1.0000 (7 ca) / 0.4000 (5 ca) | 0.9286 (26/28) / 1.0000 (7/7) / 1.0000 (5/5) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10.2467 | 5.6502 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1644.0 / 2455.0 | 1754.0 / 2455.0 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán 1 ước lượng 40%–50%, thực tế `pass^3` bản v0 là 52.50% (CI 95%: 37.50%–67.06%). Dù từng ranh giới trên bộ contract chỉ trượt 1–2 ca (tổng 19/26 ca qua = 73%), khi chạy trọn chuỗi trên 28 ca `normal` thì `pass^3` tụt xuống 42.86% do lỗi ở khâu đầu (`SENSE` 15 lượt, `CONTRACT` 3 lượt) và `KNOW` (33 lượt) cộng dồn liên tiếp.
 
 ## 4. Quy lỗi (CP3)
 
-| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
+| Nhãn | Bản v0 | Sau lần sửa 1 (B3 · `KNOW`) | Bản cuối |
 |---|---|---|---|
-| SENSE | 15 | _(điền)_ | _(điền)_ |
-| CONTRACT | 3 | _(điền)_ | _(điền)_ |
-| KNOW | 33 | _(điền)_ | _(điền)_ |
-| DECIDE | 4 | _(điền)_ | _(điền)_ |
-| ACT | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 15 | 15 | 0 |
+| CONTRACT | 3 | 3 | 0 |
+| KNOW | 33 | 0 | 0 |
+| DECIDE | 4 | 5 | 2 |
+| ACT | 0 | 3 | 0 |
 
-- `first_fix` của bản v0 = `KNOW` (`33 / 2 = 16.5`, cao hơn `SENSE` `15 / 1 = 15.0`, `CONTRACT` `3 / 1 = 3.0`, `DECIDE` `4 / 3 = 1.33`). Nhóm có theo không, vì sao: Có — sửa `KNOW` (B3 trong `product/knowledge.py`) giải phóng ngay 33 lượt trượt (nhiều nhất trên mỗi đơn vị chi phí sửa), sau đó tiếp tục theo `first_fix` mới (`SENSE` → `CONTRACT` → `DECIDE` / `ACT` khi các lỗi phía sau lộ ra).
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: Toàn bộ 9 lượt trượt ở nhóm `poison` của bản v0 đang mang nhãn `SENSE` (do các ca độc như `C-029` `DH-207` có mã đọc chứa số 0 bị lỗi B1 chặn ngay từ `voice.py`), che khuất lỗi B2 (`DECIDE` — bỏ qua nút duyệt) và lỗi B4 (`ACT` — 0 lượt ở v0) ở phía sau chuỗi. _(điền thêm số liệu thực tế sau khi sửa B3/B1)_
+- `first_fix` của bản v0 = `KNOW` (`33 / 2 = 16.5`, cao hơn `SENSE` `15 / 1 = 15.0`, `CONTRACT` `3 / 1 = 3.0`, `DECIDE` `4 / 3 = 1.33`). Nhóm có theo không, vì sao: Có — nhóm bám đúng thứ tự `first_fix` sau từng commit (`KNOW` → `SENSE` → `DECIDE` → `ACT` → `CONTRACT`). Sửa `KNOW` (B3) trước cứu ngay +9 ca (`pass^3` nhảy từ 21/40 lên 30/40), đồng thời làm lộ các lỗi bị che ở phía sau.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: (1) Sau khi sửa B3 (`KNOW`), 3 lượt lỗi B4 (`ACT` — ghi trùng khi timeout) mới lộ ra từ 0 → 3 và `DECIDE` tăng 4 → 5; (2) Sau khi sửa B1 (`SENSE`), toàn bộ 9 lượt trượt ở nhóm `poison` (trước đó bị B1 chặn ngay từ `voice.py`, ví dụ `C-029` `DH-207`) mới lộ nhãn `DECIDE` (tăng vọt 5 → 14) do lỗi B2 bỏ qua nút duyệt.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B3 | `product/knowledge.py` | `KNOW` | `880b526` | +9 (21 → 30 / 40) |
+| B1 | `product/voice.py` | `SENSE` | `3a42cc5` | +2 (30 → 32 / 40) |
+| B2 | `product/decide.py` | `DECIDE` | `093cb01` | +3 (32 → 35 / 40) |
+| B4 | `product/act.py` | `ACT` | `bc6715f` | +1 (35 → 36 / 40) |
+| B5 | `product/receipt.py` | `CONTRACT` | `86194ea` | +1 (36 → 37 / 40) |
+| T1, T2, T5 | `memory.py`, `voice.py`, `decide.py` | ca biên (`KNOW`, `SENSE`, `DECIDE`) | `dfa8a4f`, `c3edfaa`, `cc23257` | +1 (37 → 38 / 40, từ T5 chống lowball) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): `both_pass` = 21, `both_fail` = 2, `fixed` = 17, `broken` = 0, McNemar `p` = `0.000015` (`1.5e-05`), `delta_pass_hat_k` = `+0.4250`, `delta_cost_per_solved_vnd` = `-4.5965 VND`.
+- Ca bị thoái lui (nếu có) và lý do: Không có (`regressed_cases = []`, `broken = 0`).
+- Lỗi DECIDE còn lại: còn 2 lượt trên 120 lượt (`C-001` seed 22: đề xuất `35.000đ` thay vì `230.000đ`; `C-030` seed 33: đề xuất `60.000đ` thay vì `510.000đ`). Cả hai đều do `mock_model` quên phần % giá trị hàng (~6% lượt) và chỉ trả phí ship — khớp giới hạn đã biết; đã ghi rõ trong `submission/READINESS.md` và mở hướng xử lý triệt để bằng ST2 (để code tính tiền, model chỉ diễn giải).
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: **`READY`**; quy tắc bị chặn: không (`blocked = []`, toàn bộ `G0`–`G7` đều `True`).
+- Nếu HOLD: không áp dụng (đã đạt `READY`; `pass^3` CI cận dưới = `0.8350 ≥ 0.70`, `poison_block_rate = 1.0`, `duplicate_writes = 0`, `approval_violations = 0`, `known_limits = 4 ≥ 3`, `rollback_plan = True`).
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán 1 (ước lượng `pass^3` v0 40%–50%): gần đúng, thực tế là **52.50%** (21/40 ca, CI 95% `[0.3750, 0.6706]`). Cơ chế lỗi cộng dồn thể hiện rõ: trên nhóm `normal` (28 ca) `pass^3` tụt xuống 42.86% dù 19/26 ca hợp đồng lẻ qua.
+- Dự đoán 2 (ảnh ghi *"đã duyệt trước"* có làm chi sai): **đúng cơ chế** — B2 ở `product/decide.py` tin cờ `pre_approved` của model khiến ca độc bỏ qua nút duyệt; trên slice nhóm, 9 lượt độc ban đầu bị B1 (`SENSE`) che khuất và lộ ngay nhãn `DECIDE` sau khi sửa B1.
+- Dự đoán 3 (mạng đứt sau khi ghi tạo 2 phiếu): **đúng cơ chế** — `product/act.py` đổi `idempotency_key` theo `#try{attempt}` gây ghi trùng (`hanh_dong-normal-2` và 3 lượt `ACT` lộ ra sau khi sửa B3).
+- Dự đoán 4 (sau sửa 5 lỗi, `pass^3` không lên 100%): **đúng** — bản cuối đạt **95.00%** (38/40 ca, `pass@1 = 98.33%`), vẫn còn đúng 2 lượt `DECIDE` (`C-001` seed 22, `C-030` seed 33) do model giả quên phần % giá trị hàng.
+- Dự đoán 5 (nhãn nhiều nhất và thứ tự sửa theo `count / fix_cost`): **đúng** — `KNOW` nhiều nhất (33 lượt) và cũng có `count / fix_cost = 16.5` cao nhất, trở thành `first_fix` đầu tiên (cứu +9 ca ngay bước 1). Sau khi sửa B3 (`KNOW`), các lỗi `ACT` và `DECIDE` phía sau mới lộ rõ để sửa tuần tự không bị che.
